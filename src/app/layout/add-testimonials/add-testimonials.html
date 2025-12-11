@@ -1,0 +1,20 @@
+<div class="testimonial-form card p-4 shadow-sm">
+  <h3>Add Your Testimonial</h3>
+  <form [formGroup]="testimonialForm" (ngSubmit)="submitTestimonial()">
+    <div class="mb-3">
+      <textarea
+        formControlName="review"
+        class="form-control"
+        placeholder="Write your review..."
+        rows="4"
+      ></textarea>
+      <!-- <div *ngIf="testimonialForm.controls.review.invalid && testimonialForm.controls.review.touched" class="text-danger">
+        Review is required and should be at least 5 characters.
+      </div> -->
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="testimonialForm.invalid">Submit</button>
+  </form>
+
+  <div *ngIf="successMessage" class="alert alert-success mt-2">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger mt-2">{{ errorMessage }}</div>
+</div>

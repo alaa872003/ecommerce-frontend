@@ -1,1 +1,24 @@
-<p>testimonials works!</p>
+<div class="card p-4 shadow-sm">
+  <h3>New Testimonials</h3>
+  <div *ngIf="loading">Loading...</div>
+  <table *ngIf="testimonials.length > 0" class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Review</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of testimonials">
+<!-- <td>{{ getUserName(t.user) }}</td> -->
+        <td>{{ t.review }}</td>
+        <td>
+          <button class="btn btn-success btn-sm" (click)="approve(t)">Approve</button>
+          <button class="btn btn-danger btn-sm" (click)="delete(t)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="testimonials.length === 0">No new testimonials.</div>
+</div>

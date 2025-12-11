@@ -11,21 +11,25 @@ import { ProductDetails } from './layout/product-details/product-details';
 import { adminGuard } from './core/guards/admin-guard';
 import { rejDeactivateGuard } from './core/guards/rej-deactivate-guard';
 import { acountMatchGuard } from './core/guards/acount-match-guard';
-import { Account } from './layout/account/account';
 import { Report } from './dashboard/report/report';
-import { Orders } from './dashboard/orders/orders';
+import { DashboardOrdersComponent } from './dashboard/orders/orders';
 import { Categories } from './dashboard/categories/categories';
 import { Subcategories } from './dashboard/subcategories/subcategories';
 import { TestimonialService } from './core/services/testimonial.service';
 import { Products } from './dashboard/products/products';
-import { Cart } from './layout/cart/cart';
+import {  CartComponent } from './layout/cart/cart';
+import { Order } from './layout/order/order';
+import { AddTestimonials } from './layout/add-testimonials/add-testimonials';
+import { Testimonials } from './dashboard/testimonials/testimonials';
 
 export const routes: Routes = [
   {path:"",component:Layout,children:[
     {path:"", redirectTo:"home",pathMatch:"full"},
     {path:"home",component:Home},
     {path:"shop",component:Shop},
-    {path:"cart",component:Cart},
+    {path:"cart",component:CartComponent},
+    {path:"order",component:Order},
+    {path:"add-testimonial",component:AddTestimonials},
     {path:"products/:slug",component:ProductDetails},
     // {path:"account",component:Account,canActivate:[clientGuard]},
     {path:"account",loadComponent:()=>import('./layout/account/account').then(c=> c.Account),canMatch:[acountMatchGuard]},
@@ -39,11 +43,11 @@ export const routes: Routes = [
     {path:"", redirectTo:"users",pathMatch:"full"},
     {path:'users',component:Users},
     {path:'products',component:Products},
-    {path:'orders',component:Orders},
+    {path:'orders',component:DashboardOrdersComponent},
     {path:'categories',component:Categories},
     {path:'subcategories',component:Subcategories},
     {path:'report',component:Report},
-    {path:'testimonials',component:TestimonialService},
+    {path:'testimonials',component:Testimonials},
   ]},
     {path:"rej",component:Rej,canDeactivate: [rejDeactivateGuard]
     },

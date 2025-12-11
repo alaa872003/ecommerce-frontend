@@ -1,45 +1,40 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { ICart, ICartItem } from '../models/cart.model';
 import { environment } from '../../../environments/environment';
-import { ICartItem, ICartResponse} from '../models/cart.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CartService {
-  private apiURL = environment.apiURL + '/cart';
+  getCart(userId: string) {
+    throw new Error('Method not implemented.');
+  }
+  private baseUrl = `${environment.apiURL}/cart`;
+  constructor(private http: HttpClient) {}
 
-  constructor(private _http: HttpClient) {}
-
-  addToCart(userId: string, items: Array<ICartItem>): Observable<ICartResponse> {const requestData = {userId: userId,items: items};
-    return this._http.post<ICartResponse>(`${this.apiURL}`, requestData);
+  getUserCart(userId: string): Observable<{ message: string; data: ICart }> {
+    return this.http.get<{ message: string; data: ICart }>(`${this.baseUrl}/${userId}`);
   }
 
-  deleteCartItem(userId: string, productId: string): Observable<ICartResponse> {const requestData = {userId: userId,productId: productId};
-    return this._http.delete<ICartResponse>(`${this.apiURL}`, { body: requestData });
+addToCart(userId: string, items: ICartItem[]): Observable<{ message: string; data: ICart }> {
+  return this.http.post<{ message: string; data: ICart }>(this.baseUrl, { userId, items });
+}
+
+  increaseQuantity(userId: string, productId: string): Observable<{ message: string; data: ICart }> {
+    return this.http.put<{ message: string; data: ICart }>(`${this.baseUrl}/increase`, { userId, productId });
   }
 
-
-  increaseQuantity(userId: string, productId: string): Observable<ICartResponse> {
-    const requestData = {userId: userId,productId: productId};
-    return this._http.put<ICartResponse>(`${this.apiURL}/increase`, requestData);
+  decreaseQuantity(userId: string, productId: string): Observable<{ message: string; data: ICart }> {
+    return this.http.put<{ message: string; data: ICart }>(`${this.baseUrl}/decrease`, { userId, productId });
   }
 
-  decreaseQuantity(userId: string, productId: string): Observable<ICartResponse> {
-    const requestData = {
-      userId: userId,
-      productId: productId
-    };
-    return this._http.put<ICartResponse>(`${this.apiURL}/decrease`, requestData);
+  deleteItem(userId: string, productId: string): Observable<{ message: string; data: ICart }> {
+    return this.http.delete<{ message: string; data: ICart }>(this.baseUrl, { body: { userId, productId } });
   }
 
-  clearCart(userId: string): Observable<ICartResponse> {
-    return this._http.delete<ICartResponse>(`${this.apiURL}/clear/${userId}`);
-  }
-
-  getUserCart(userId: string): Observable<ICartResponse> {
-    return this._http.get<ICartResponse>(`${this.apiURL}/${userId}`);
+  clearCart(userId: string): Observable<{ message: string; data: ICart }> {
+    return this.http.delete<{ message: string; data: ICart }>(`${this.baseUrl}/clear/${userId}`);
   }
 }

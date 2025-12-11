@@ -1,0 +1,56 @@
+<div class="orders-container">
+  <h2 class="title">My Orders</h2>
+
+  <table *ngIf="orders.length > 0" class="orders-table">
+    <thead>
+      <tr>
+        <th>Products</th>
+        <th>Quantity</th>
+        <th>SubTotal</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>
+          <div *ngFor="let item of order.items">
+            • {{ getProductName(item) }}
+          </div>
+        </td>
+
+        <td>
+          <div *ngFor="let item of order.items">
+            {{ item.quantity }}
+          </div>
+        </td>
+
+        <td>
+          <div *ngFor="let item of order.items">
+            {{ item.subTotalPrice | currency }}
+          </div>
+        </td>
+
+        <td>
+          <span class="status" [class]="order.status">
+            {{ order.status | titlecase }}
+          </span>
+        </td>
+
+        <td>
+          <button
+            class="cancel-btn"
+            (click)="cancelOrder(order._id)"
+            [disabled]="order.status !== 'pending'">
+            Cancel
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="orders.length === 0" class="empty">
+    No orders yet.
+  </div>
+</div>

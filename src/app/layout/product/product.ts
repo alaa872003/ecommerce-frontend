@@ -27,23 +27,20 @@ export class Product {
   }
 
   addToCart(product: IProduct) {
-    const userId = this._authService.getUserIdFromToken();
+  const userId = this._authService.getUserIdFromToken();
+  if (!userId) return;
 
-    const item: ICartItem = {
-      product: product,
-      quantity: 1,
-      subTotalPrice: product.price,
-    };
+  const item: ICartItem = {
+    product: product._id,
+    quantity: 1
+  };
 
-    if (userId) {
-      this._cartService.addToCart(userId, [{ product: product._id, quantity: 1 }])
-        .subscribe({
-          next: () => {
-            console.log('Added to cart:', product.name);
-            alert('Added to cart');
-          },
-          error: (err) => console.error(err),
-        });
-    }
-  }
+  this._cartService.addToCart(userId, [item]).subscribe({
+    next: res => {
+      console.log('Item added to cart:', res.data);
+    },
+    error: err => console.error(err)
+  });
+}
+
 }

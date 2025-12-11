@@ -1,12 +1,10 @@
 import { ActivatedRouteSnapshot, MaybeAsync, RedirectCommand, Resolve, ResolveFn, Router, RouterStateSnapshot } from '@angular/router';
 import { IProductResponse } from '../models/product.model';
-import { ProductService } from './product.service';
 import { catchError, of } from 'rxjs';
 import { Injectable } from '@angular/core';
+import { ProductService } from './product.service';
 
-// export const productResolverResolver: ResolveFn<boolean> = (route, state) => {
-//   return true;
-// };
+
 @Injectable({
   providedIn: 'root'
 })

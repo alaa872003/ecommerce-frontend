@@ -1,0 +1,67 @@
+.orders-container {
+  padding: 20px;
+  background: #fff;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fafafa;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.orders-table th {
+  background: #222;
+  color: #fff;
+  padding: 12px;
+  text-align: left;
+}
+
+.orders-table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  vertical-align: top;
+}
+
+.status {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+/* Status Colors */
+.pending    { background: #fff3cd; color: #856404; }
+.processing { background: #cce5ff; color: #004085; }
+.shipping   { background: #d1ecf1; color: #0c5460; }
+.delivered  { background: #d4edda; color: #155724; }
+.refused    { background: #f8d7da; color: #721c24; }
+
+.cancel-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn:disabled {
+  background: gray;
+  cursor: not-allowed;
+}
+
+.empty {
+  padding: 20px;
+  font-size: 18px;
+  text-align: center;
+  opacity: 0.7;
+}

@@ -98,6 +98,7 @@ export class AuthService {
   logOut() {
     localStorage.removeItem(this.TOKEN_KEY);
     this.userData.next(null);
+    this._router.navigate(['/login']);
   }
 
   getUserData() {

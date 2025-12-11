@@ -1,17 +1,14 @@
-import { IUser } from "./user.model";
+export interface ITestimonialUser {
+  _id: string;
+  name?: string;
+  email?: string;
+}
 
 export interface ITestimonial {
   _id: string;
-  user: IUser | string;
+  user: ITestimonialUser | string; // object أو ID
   review: string;
-  // createdAt: Date;
-}
-
-export interface ITestimonialResponse {
-  message: string;
-  data: ITestimonial ;
-}
-export interface ITestimonialsResponse {
-  message: string;
-  data: ITestimonial[];
+  isApproved: boolean;
+  isDeleted: boolean;
+  createdAt: string;
 }

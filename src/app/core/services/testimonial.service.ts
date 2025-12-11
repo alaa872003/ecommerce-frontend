@@ -1,39 +1,44 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { environment } from '../../../environments/environment';
+import { HttpClient } from '@angular/common/http';
+import { ITestimonial } from '../models/testimonial.model';
 import { Observable } from 'rxjs';
-import { ITestimonialResponse } from '../models/testimonial.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
-
 export class TestimonialService {
-  apiURL = environment.apiURL + '/testimonies';
+  private apiUrl = `${environment.apiURL}/testimony`;
 
-  constructor(private _http: HttpClient) {}
+  constructor(private http: HttpClient) {}
 
-  addTestimonial(userId: string, review: string): Observable<ITestimonialResponse> {
-    return this._http.post<ITestimonialResponse>(this.apiURL, { userId, review });
+  // Client adds new testimonial
+  addTestimonial(userId: string, review: string): Observable<{ message: string; data: ITestimonial }> {
+    return this.http.post<{ message: string; data: ITestimonial }>(this.apiUrl, { userId, review });
   }
 
-  approveTestimonial(testimonyId: string): Observable<ITestimonialResponse> {
-    return this._http.put<ITestimonialResponse>(`${this.apiURL}/${testimonyId}/approve`, {});
+  // Admin: get all testimonials
+  getAllTestimonies(): Observable<{ message: string; data: ITestimonial[] }> {
+    return this.http.get<{ message: string; data: ITestimonial[] }>(`${this.apiUrl}/all`);
   }
 
-  deleteTestimonial(testimonyId: string): Observable<ITestimonialResponse> {
-    return this._http.delete<ITestimonialResponse>(`${this.apiURL}/${testimonyId}`);
+  // Admin: get new testimonials (isApproved=false)
+  getNewTestimonies(): Observable<{ message: string; data: ITestimonial[] }> {
+    return this.http.get<{ message: string; data: ITestimonial[] }>(`${this.apiUrl}/new`);
   }
 
-  getClientTestimonies(): Observable<ITestimonialResponse> {
-    return this._http.get<ITestimonialResponse>(`${this.apiURL}/user`);
+  // Admin approves testimonial
+  approveTestimony(testimonyId: string): Observable<{ message: string; data: ITestimonial }> {
+    return this.http.put<{ message: string; data: ITestimonial }>(`${this.apiUrl}/${testimonyId}`, {});
   }
 
-  getAllTestimonies(): Observable<ITestimonialResponse> {
-    return this._http.get<ITestimonialResponse>(this.apiURL);
+  // Admin deletes testimonial
+  deleteTestimony(testimonyId: string): Observable<{ message: string }> {
+    return this.http.delete<{ message: string }>(`${this.apiUrl}/${testimonyId}`);
   }
 
-  getNewTestimonies(): Observable<ITestimonialResponse> {
-    return this._http.get<ITestimonialResponse>(`${this.apiURL}/new`);
+  // Client: get approved testimonials
+  getClientTestimonies(): Observable<{ message: string; data: ITestimonial[] }> {
+    return this.http.get<{ message: string; data: ITestimonial[] }>(this.apiUrl);
   }
 }

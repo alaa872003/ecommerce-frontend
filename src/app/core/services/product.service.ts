@@ -20,10 +20,10 @@ apiURL = environment.apiURL + '/product';
   }
 
   getBestsellerProducts():Observable<IProductsResponse>{
-      return this._http.get<IProductsResponse>(this.apiURL);
+      return this._http.get<IProductsResponse>(this.apiURL+'/bestseller');
   }
   getRecentProducts():Observable<IProductsResponse>{
-      return this._http.get<IProductsResponse>(this.apiURL);
+      return this._http.get<IProductsResponse>(this.apiURL+'/recent');
   }
   getRelatedProducts(slug:string):Observable<IProductsResponse>{
 
@@ -41,3 +41,4 @@ apiURL = environment.apiURL + '/product';
   }
 
 }
+

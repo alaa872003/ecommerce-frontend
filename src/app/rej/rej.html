@@ -1,0 +1,55 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header text-center bg-primary text-white">
+          <h3>Register</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="rejForm" (ngSubmit)="onSubmit()">
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="name" formControlName="name" placeholder="Enter your full name">
+              <div *ngIf="rejForm.get('name')?.invalid && rejForm.get('name')?.touched" class="text-danger">
+                Name is required and should be at least 3 characters.
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" formControlName="email" placeholder="Enter your email">
+              <div *ngIf="rejForm.get('email')?.invalid && rejForm.get('email')?.touched" class="text-danger">
+                Valid email is required.
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" formControlName="password" placeholder="Enter your password">
+              <div *ngIf="rejForm.get('password')?.invalid && rejForm.get('password')?.touched" class="text-danger">
+                Password is required and should be at least 5 characters.
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" formControlName="phone" placeholder="Enter your phone number">
+              <div *ngIf="rejForm.get('phone')?.invalid && rejForm.get('phone')?.touched" class="text-danger">
+                Phone number is required and should start with 01.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+          </form>
+        </div>
+        <div class="card-footer text-center">
+          Already have an account? <a routerLink="../login">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

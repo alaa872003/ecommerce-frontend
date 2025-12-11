@@ -1,0 +1,113 @@
+<div class="container-fluid py-4">
+  <h3 class="mb-4">Sales Report</h3>
+
+  <!-- Date Filters -->
+  <div class="row g-3 mb-4 align-items-end">
+    <div class="col-sm-12 col-md-3">
+      <label class="form-label">Start Date</label>
+      <input type="date" #start class="form-control">
+    </div>
+    <div class="col-sm-12 col-md-3">
+      <label class="form-label">End Date</label>
+      <input type="date" #end class="form-control">
+    </div>
+    <div class="col-sm-12 col-md-3">
+      <button class="btn btn-primary w-100 mt-2 mt-md-0" (click)="loadReport(start.value,end.value)">
+        Load Report
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="salesReport" class="row g-4">
+
+    <!-- Overall Stats Cards -->
+    <div class="col-12 col-md-4 col-lg-2" *ngFor="let stat of [
+      {label: 'Total Sales', value: salesReport.overallStats[0]?.totalSalesAmount},
+      {label: 'Total Quantity', value: salesReport.overallStats[0]?.totalQuantitySold},
+      {label: 'Total Orders', value: salesReport.overallStats[0]?.totalOrders}
+    ]">
+      <div class="card shadow-sm h-100 text-center py-3">
+        <div class="card-body">
+          <h6 class="card-title">{{ stat.label }}</h6>
+          <h5 class="card-text">{{ stat.value || 0 }}</h5>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Products Table -->
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-success text-white">Top Products</div>
+        <div class="card-body p-2 table-responsive">
+          <table class="table table-sm table-striped mb-0">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Revenue</th>
+                <th>Sold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let p of salesReport.topProducts">
+                <td>{{p.name}}</td>
+                <td>{{p.revenue}}</td>
+                <td>{{p.quantitySold}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Users Table -->
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm h-100">
+        <div class="card-header bg-warning text-dark">Top Users</div>
+        <div class="card-body p-2 table-responsive">
+          <table class="table table-sm table-striped mb-0">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Spend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let u of salesReport.topUsers">
+                <td>{{u.name}}</td>
+                <td>{{u.email}}</td>
+                <td>{{u.totalSpend}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Sales Table -->
+    <div class="col-12">
+      <div class="card shadow-sm">
+        <div class="card-header bg-info text-white">Monthly Sales</div>
+        <div class="card-body p-2 table-responsive">
+          <table class="table table-sm table-striped mb-0">
+            <thead>
+              <tr>
+                <th>Year-Month</th>
+                <th>Revenue</th>
+                <th>Quantity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let m of salesReport.monthlySales">
+                <td>{{m._id.year}}-{{m._id.month}}</td>
+                <td>{{m.totalRevenue}}</td>
+                <td>{{m.totalQuantity}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<div class="container">
+
+  <!-- Page Header -->
+  <!-- <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Users Dashboard</h2>
+    <button class="btn btn-primary">
+      <i class="bi bi-plus-lg"></i> Add User
+    </button>
+  </div> -->
+
+  <!-- Stats Cards -->
+  <!-- <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 p-3">
+        <h6 class="text-muted">Total Users</h6>
+        <h3 class="fw-bold">1,254</h3>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 p-3">
+        <h6 class="text-muted">Active Users</h6>
+        <h3 class="fw-bold text-success">1,120</h3>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 p-3">
+        <h6 class="text-muted">Pending Users</h6>
+        <h3 class="fw-bold text-warning">134</h3>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Search -->
+  <!-- <div class="input-group mb-3 w-50 mx-auto">
+    <input type="text" class="form-control" placeholder="Search users...">
+    <button class="btn btn-outline-secondary">Search</button>
+  </div> -->
+
+  <!-- Users Table -->
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>phone</th>
+            <!-- <th class="text-end">Addresses</th> -->
+          </tr>
+        </thead>
+
+        <tbody>
+          @for(user of users; track user ; let i=$index ){
+
+            <tr>
+              <td>{{i+1}}</td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <span>{{user.name}}</span>
+                </div>
+              </td>
+              <td>{{user.email}}</td>
+              <td>
+                <span class="badge bg-success">{{user.role}}</span>
+              </td>
+              <td>{{user.phone}}</td>
+              <!-- <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary">View</button>
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+              </td> -->
+            </tr>
+          }
+
+
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

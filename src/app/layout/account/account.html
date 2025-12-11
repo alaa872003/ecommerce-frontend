@@ -1,0 +1,60 @@
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header text-center bg-primary text-white">
+          <h3>My Profile</h3>
+        </div>
+        <div class="card-body">
+    @if(client){
+          <form [formGroup]="profile">
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="name" formControlName="name" >
+              <div class="text-danger">
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" formControlName="email">
+              <div class="text-danger">
+
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone" formControlName="phone">
+              <!-- <div *ngIf="profile.get('phone')?.invalid && profile.get('phone')?.touched" class="text-danger"> -->
+              <div class="text-danger">
+
+              </div>
+            </div>
+            @if(isEditng===true){
+                <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" formControlName="password" placeholder="Enter your password">
+
+            </div>
+            }
+
+            <button type="button" class="btn btn-primary w-100" (click)= "editData()" *ngIf= "!isEditng">Edit Data</button>
+            <button type="button" class="btn btn-primary w-100" (click)= "saveData()" *ngIf= "isEditng">Save</button>
+
+
+          </form>
+        }
+        </div>
+        <div class="card-footer text-center">
+          <a routerLink="../login" (click)= "deleteAccount()" >Delete account</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

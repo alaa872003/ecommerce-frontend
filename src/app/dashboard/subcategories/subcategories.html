@@ -1,0 +1,90 @@
+<div class="container py-4">
+
+  <!-- Add Subcategory Button -->
+  <div class="text-end mb-3">
+    <button *ngIf="!showForm" class="btn btn-success px-4 py-2" (click)="showForm = true">
+      + Add Subcategory
+    </button>
+  </div>
+
+  <!-- Add Subcategory Form -->
+  <div *ngIf="showForm" class="card shadow-sm border-0 mb-4 p-4">
+    <h5 class="mb-3">Add New Subcategory</h5>
+    <form [formGroup]="subcategoryForm" (ngSubmit)="addSubCategory()">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Name" formControlName="name">
+        </div>
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Description" formControlName="desc">
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" formControlName="categorySlug">
+            <option value="">Select Category</option>
+            <option *ngFor="let cat of categories" [value]="cat.slug">{{ cat.name }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Add Subcategory</button>
+        <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Subcategories Table -->
+  <div class="card shadow-sm border-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Slug</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let sub of subcategories">
+            <td>{{ sub.name }}</td>
+            <td>{{ sub.slug }}</td>
+            <td>{{ sub.desc }}</td>
+            <td>{{ sub.category.name }}</td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-primary me-2" (click)="startEdit(sub)">Edit</button>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteSubCategory(sub.slug)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="currentSlug" class="card shadow-sm border-0 mb-4 p-4 mt-4">
+    <h5 class="mb-3">Edit Subcategory</h5>
+    <form [formGroup]="editForm" (ngSubmit)="editSubCategorySubmit()">
+      <div class="row g-3">
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Name" formControlName="newName">
+        </div>
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Description" formControlName="newDesc">
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" formControlName="newCategorySlug">
+            <option value="">Select Category</option>
+            <option *ngFor="let cat of categories" [value]="cat.slug">{{ cat.name }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <button type="button" class="btn btn-secondary" (click)="currentSlug=''">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+</div>

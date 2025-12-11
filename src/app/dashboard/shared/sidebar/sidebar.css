@@ -1,0 +1,42 @@
+/* --- Sidebar Container --- */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: var(--secondary);
+  font-family: 'Roboto', sans-serif;
+  color: var(--dark);
+  border-right: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+}
+
+/* --- Sidebar Brand --- */
+.sidebar-brand {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--dark);
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* --- Links --- */
+.sidebar .nav-link {
+  color: var(--dark);
+  padding: 12px 18px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  font-size: 1rem;
+  display: block;
+  transition: 0.25s;
+}
+
+/* --- Active / Hover States --- */
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background-color: var(--primary);
+  color: #000;
+  text-decoration: none;
+  font-weight: 500;
+}

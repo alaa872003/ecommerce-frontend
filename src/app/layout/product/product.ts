@@ -22,24 +22,36 @@ export class Product {
 
   @Input() myProduct!: IProduct;
 
+  getImageUrl(imgURL: string) {
+    if (!imgURL) return '';
+    if (imgURL.startsWith('http')) return imgURL;
+    if (imgURL.startsWith('/')) return imgURL;
+    if (imgURL.startsWith('img/')) return '/' + imgURL;
+    return `${this.staticURL}/${imgURL}`;
+  }
+
   getStarsArray(rating: number) {
     return Array(5).fill(0).map((_, i) => i < rating);
   }
 
   addToCart(product: IProduct) {
-  const userId = this._authService.getUserIdFromToken();
-  if (!userId) return;
+  const userId = this._authService.getUserIdFromToken() || 'guest';
 
   const item: ICartItem = {
-    product: product._id,
-    quantity: 1
+    product: {
+      _id: product._id,
+      name: product.name,
+      price: product.price,
+      imgURL: product.imgURL,
+    },
+    quantity: 1,
   };
 
   this._cartService.addToCart(userId, [item]).subscribe({
     next: res => {
       console.log('Item added to cart:', res.data);
     },
-    error: err => console.error(err)
+    error: err => console.error(err),
   });
 }
 

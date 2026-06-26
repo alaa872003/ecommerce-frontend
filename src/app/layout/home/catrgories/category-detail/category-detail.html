@@ -1,7 +1,10 @@
 @if(myCategory){
 <!-- <div class="col-lg-3 col-md-4 col pb-1 "> -->
   <a class="text-decoration-none" href="">
-    <div class="cat-item d-flex align-items-center pt-3 pb-3 mb-4"style=" height: 110px">
+    <div class="cat-item d-flex align-items-center pt-3 pb-3 mb-4" style="height: 110px">
+      <div class="overflow-hidden" style="width: 100px; height: 100px;">
+        <img class="img-fluid" [src]="getImageUrl(myCategory.imgURL)" alt="{{myCategory.name}}">
+      </div>
       <div class="flex-fill pl-3">
         <h6>{{myCategory.name}}</h6>
         <small class="text-body">{{myCategory.desc}}</small>

@@ -1,11 +1,39 @@
-<form class="p-4 border rounded shadow-sm" [formGroup]= "loginForm" (ngSubmit)= "login()">
-  <div class="mb-3">
-    <label for="email" class="form-label">Email address</label>
-    <input type="email" class="form-control" id="email" placeholder="Enter email" formControlName="email">
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header text-center bg-primary text-white">
+          <h3>Sign In</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="loginForm" (ngSubmit)="login()">
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter email" formControlName="email">
+              <div *ngIf="isFieldInvalid('email')" class="text-danger">Please enter a valid email.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" placeholder="Password" formControlName="password">
+              <div *ngIf="isFieldInvalid('password')" class="text-danger">Password is required (min 6 chars).</div>
+            </div>
+
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="remember">
+              <label class="form-check-label" for="remember">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid || isLoading">
+              <span *ngIf="!isLoading">Login</span>
+              <span *ngIf="isLoading">Signing in...</span>
+            </button>
+          </form>
+        </div>
+        <div class="card-footer text-center">
+          Don't have an account? <a routerLink="/rej">Register</a>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="mb-3">
-    <label for="password" class="form-label">Password</label>
-    <input type="password" class="form-control" id="password" placeholder="Password" formControlName="password">
-  </div>
-  <button type="submit" class="btn btn-primary w-100" routerLink="home">Login</button>
-</form>
+</div>

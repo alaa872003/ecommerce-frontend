@@ -11,6 +11,8 @@ export interface IProduct{
   desc:string;
   stock:number;
   imgURL:string;
+  color?: string;
+  sizes?: string[];
   categorySlug:ICategory;
   subcategorySlug:ISubcategory;
 

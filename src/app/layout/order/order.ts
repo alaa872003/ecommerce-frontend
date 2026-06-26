@@ -3,59 +3,47 @@ import { AuthService } from '../../core/services/auth.service';
 import { OrderService } from '../../core/services/order.service';
 import { IOrder } from '../../core/models/order.model';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-order',
-  imports:[CommonModule],
+  imports:[CommonModule, RouterLink],
   templateUrl: './order.html',
   styleUrls: ['./order.css']
 })
 export class Order implements OnInit {
   orders: IOrder[] = [];
-  userId: string | null = null;
+  userId: string = 'guest';
 
   constructor(private orderService: OrderService, private authService: AuthService) {}
 
   ngOnInit(): void {
-    this.userId = this.authService.getUserIdFromToken();
-    if (this.userId) {
-      this.loadOrders();
-    }
+    this.userId = this.authService.getUserIdFromToken() || 'guest';
+    this.loadOrders();
   }
 
   loadOrders(): void {
-    if (!this.userId) return;
     this.orderService.getClientOrders(this.userId).subscribe({
       next: res => this.orders = res.data,
       error: err => console.error(err)
     });
   }
 
-  createOrder(): void {
-    if (!this.userId) return;
-    this.orderService.createOrder(this.userId).subscribe({
-      next: res => {
-        console.log('Order created:', res.data);
-        this.loadOrders();
-      },
-      error: err => console.error(err)
-    });
-  }
-
   cancelOrder(orderId: string): void {
     this.orderService.cancelOrderByClient(orderId).subscribe({
-      next: res => this.loadOrders(),
+      next: () => this.loadOrders(),
       error: err => console.error(err)
     });
   }
+
   getProductName(item: any): string {
-  if (!item.product) return '';
+    if (!item.product) return '';
 
-  if (typeof item.product === 'object' && 'name' in item.product) {
-    return item.product.name;
+    if (typeof item.product === 'object' && 'name' in item.product) {
+      return item.product.name;
+    }
+
+    return item.product as string;
   }
-
-  return item.product as string;
 }
 
-}

@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { ICategoriesResponse, ICategory, ICategoryResponse } from '../models/category.model';
+import { MOCK_CATEGORIES } from '../mock/categories.mock';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +13,7 @@ export class CategoryService {
 apiURL = environment.apiURL + '/category';
 
   getAllCategories():Observable<ICategoriesResponse>{
-    return this._http.get<ICategoriesResponse>(this.apiURL)
+    return of({ message: 'success', data: MOCK_CATEGORIES });
   }
 
     getCategoryBySlug(slug: string): Observable<ICategoryResponse> {

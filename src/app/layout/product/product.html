@@ -1,7 +1,7 @@
 @if(myProduct){
                 <div class="product-item bg-light mb-4">
                     <div class="product-img position-relative overflow-hidden">
-                             <img [src]= "staticURL + '/' + myProduct.imgURL" class="w-100 h-100" alt="">
+                             <img [src]="getImageUrl(myProduct.imgURL)" class="w-100 h-100" alt="{{ myProduct.name }}">
 
                         <div class="product-action">
                             <a class="btn btn-outline-dark btn-square"  (click)="addToCart(myProduct)"><i class="fa fa-shopping-cart"></i></a>

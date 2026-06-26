@@ -1,33 +1,82 @@
-<div *ngIf="cart" class="cart-container">
-  <h2 class="cart-title">My Cart</h2>
-  <table class="cart-table">
-    <thead>
-      <tr>
-        <th>Product</th>
-        <th>Quantity</th>
-        <th>SubTotal</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let item of cart.items; trackBy: trackByItemId">
-        <td>{{ getProductName(item) }}</td>
-        <td>{{ item.quantity }}</td>
-        <td>{{ item.subTotalPrice | currency }}</td>
-        <td class="actions">
-          <button class="btn increase" (click)="increase(item)">+</button>
-          <button class="btn decrease" (click)="decrease(item)">-</button>
-          <button class="btn delete" (click)="delete(item)">Delete</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+<div class="container-fluid py-5">
+  <div class="row px-xl-5 justify-content-center">
+    <div class="col-12 col-xl-10">
+      <div class="card border-0 shadow-sm overflow-hidden">
+        <div class="card-body p-4">
+          <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4">
+            <div>
+              <h2 class="mb-1">My Cart</h2>
+              <p class="mb-0 text-muted">Review your selected items before checkout.</p>
+            </div>
+            <span class="badge bg-primary text-white py-2 px-3">{{ cart.items.length }} items</span>
+          </div>
 
-  <div class="cart-footer">
-    <h3>Total: {{ cart.totalPrice | currency }}</h3>
-    <button class="btn clear" (click)="clearCart()">Clear Cart</button>
+          <div class="table-responsive">
+            <table class="table table-borderless align-middle mb-0">
+              <thead class="bg-light">
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col" class="text-end">Price</th>
+                  <th scope="col" class="text-center">Quantity</th>
+                  <th scope="col" class="text-end">SubTotal</th>
+                  <th scope="col" class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of cart.items; trackBy: trackByItemId">
+                  <td>
+                    <div class="d-flex align-items-center gap-3">
+                      <img *ngIf="getProductImage(item)" [src]="getProductImage(item)" alt="{{ getProductName(item) }}" class="cart-product-image rounded">
+                      <div>
+                        <div class="font-weight-bold">{{ getProductName(item) }}</div>
+                        <div class="text-muted">{{ getItemPrice(item) | currency }}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-end">{{ getItemPrice(item) | currency }}</td>
+                  <td class="text-center">
+                    <div class="quantity-group d-inline-flex align-items-center gap-2">
+                      <button class="btn btn-sm btn-outline-secondary quantity-btn" (click)="decrease(item)">-</button>
+                      <span class="quantity-value">{{ item.quantity }}</span>
+                      <button class="btn btn-sm btn-outline-secondary quantity-btn" (click)="increase(item)">+</button>
+                    </div>
+                  </td>
+                  <td class="text-end">{{ getItemSubtotal(item) | currency }}</td>
+                  <td class="text-end">
+                    <button class="delete-x" (click)="delete(item)">×</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex flex-column gap-3 mt-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="text-end ms-auto">
+                <p class="text-muted mb-1">Total amount</p>
+                <h4 class="mb-0">{{ cart.totalPrice | currency }}</h4>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-lg fw-bold w-100" (click)="checkout()" [disabled]="cart.items.length === 0">Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
-<button (click)="checkout()" [disabled]="cart.items.length === 0">
-  Checkout
-</button>
+
+<ng-template #emptyCart>
+  <div class="container-fluid py-5">
+    <div class="row px-xl-5 justify-content-center">
+      <div class="col-12 col-md-8">
+        <div class="card border-0 shadow-sm text-center p-4">
+          <div class="card-body">
+            <h3 class="mb-3">Your shopping cart is empty</h3>
+            <p class="text-muted mb-4">Browse products and add items to your cart to start shopping.</p>
+            <a routerLink="/shop" class="btn btn-primary">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

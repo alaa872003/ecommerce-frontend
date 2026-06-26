@@ -12,15 +12,8 @@ export interface ICart {
   totalPrice: number;
 }
 
-
 export interface ICartResponse {
   message: string;
   data: ICart;
-}
-
-export interface ICartItem {
-  product: string | { _id: string; name: string; price: number; imgURL?: string };
-  quantity: number;
-  subTotalPrice?: number;
 }
 

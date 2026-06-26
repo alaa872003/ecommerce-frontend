@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { ISubcategoriesResponse, ISubcategory, ISubcategoryResponse } from '../models/subCategory.model';
+import { MOCK_SUBCATEGORIES } from '../mock/categories.mock';
 
 @Injectable({
   providedIn: 'root',
@@ -12,11 +13,12 @@ export class SubcategoryService {
 apiURL = environment.apiURL + '/subcategory';
 
   getAllSubCategories():Observable<ISubcategoriesResponse>{
-    return this._http.get<ISubcategoriesResponse>(this.apiURL);
+    return of({ message: 'success', data: MOCK_SUBCATEGORIES });
   }
 
   getSubCategoriesByCategory(slug:string):Observable<ISubcategoriesResponse>{
-    return this._http.get<ISubcategoriesResponse>(`${this.apiURL}/category/${slug}`);
+    const data = MOCK_SUBCATEGORIES.filter((sub) => sub.category.slug === slug);
+    return of({ message: 'success', data });
   }
 
   getSubCategoryBySlug(slug: string): Observable<ISubcategoryResponse> {

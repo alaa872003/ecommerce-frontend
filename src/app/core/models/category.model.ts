@@ -5,6 +5,7 @@ export interface ICategory{
     name:string;
     slug:string;
     desc:string;
+    imgURL?: string;
     // isActive: boolean;
     // isDeleted: boolean;
 }
